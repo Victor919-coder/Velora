@@ -71,11 +71,25 @@ const assets = {
      <path d="M150 120 C 160 168 182 190 230 200 C 182 210 160 232 150 280 C 140 232 118 210 70 200 C 118 190 140 168 150 120 Z" fill="url(#violet)" opacity="0.9"/>
      <path d="M372 300 C 380 336 396 352 432 360 C 396 368 380 384 372 420 C 364 384 348 368 312 360 C 348 352 364 336 372 300 Z" fill="url(#gold)" opacity="0.9"/>`,
   ),
+  message: svg(
+    `<path d="M96 128 H416 A48 48 0 0 1 464 176 V320 A48 48 0 0 1 416 368 H224 L144 440 V368 H96 A48 48 0 0 1 48 320 V176 A48 48 0 0 1 96 128 Z" fill="url(#azure)"/>
+     <path d="M96 128 H416 A48 48 0 0 1 464 176 V320 A48 48 0 0 1 416 368 H224 L144 440 V368 H96 A48 48 0 0 1 48 320 V176 A48 48 0 0 1 96 128 Z" fill="url(#gloss)" opacity="0.35"/>`,
+  ),
 };
 
 await mkdir(OUT, { recursive: true });
 for (const [name, source] of Object.entries(assets)) {
   const out = join(OUT, `${name}.webp`);
   await sharp(Buffer.from(source)).webp({ quality: 90 }).toFile(out);
+  console.log(`wrote ${out}`);
+}
+
+// Intent icons consumed by <Icon name=... /> (heart / sparkles / message).
+const INTENT = join(process.cwd(), "public", "icons", "intent");
+await mkdir(INTENT, { recursive: true });
+const intentMap = { heart: "heart", sparkles: "sparkle", message: "message" };
+for (const [intent, src] of Object.entries(intentMap)) {
+  const out = join(INTENT, `${intent}.webp`);
+  await sharp(Buffer.from(assets[src])).webp({ quality: 90 }).toFile(out);
   console.log(`wrote ${out}`);
 }
