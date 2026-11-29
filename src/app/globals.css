@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 6% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 11%;
+  --primary: 342 100% 59%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 340 100% 97%;
+  --secondary-foreground: 342 60% 35%;
+  --muted: 340 30% 96%;
+  --muted-foreground: 240 4% 42%;
+  --accent: 340 100% 95%;
+  --accent-foreground: 342 60% 30%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 340 20% 90%;
+  --input: 340 20% 90%;
+  --ring: 342 100% 59%;
+  --radius: 1.5rem;
+  --app-gradient: linear-gradient(180deg, hsl(340 100% 98%) 0%, hsl(0 0% 100%) 60%);
+}
+
+[data-theme="midnight-orchid"] {
+  --background: 258 30% 8%;
+  --foreground: 0 0% 98%;
+  --card: 258 28% 12%;
+  --card-foreground: 0 0% 98%;
+  --primary: 330 100% 62%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 258 25% 18%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 258 20% 18%;
+  --muted-foreground: 0 0% 70%;
+  --accent: 258 30% 20%;
+  --accent-foreground: 0 0% 96%;
+  --border: 258 20% 22%;
+  --input: 258 20% 22%;
+  --ring: 330 100% 62%;
+  --app-gradient: radial-gradient(1200px 600px at 50% -10%, hsl(258 60% 20%) 0%, hsl(258 30% 8%) 60%);
+}
+
+[data-theme="sunset"] {
+  --background: 20 100% 97%;
+  --foreground: 20 30% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 30% 12%;
+  --primary: 12 95% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 100% 94%;
+  --secondary-foreground: 18 60% 32%;
+  --muted: 30 60% 95%;
+  --muted-foreground: 20 10% 42%;
+  --accent: 30 100% 92%;
+  --accent-foreground: 18 60% 30%;
+  --border: 24 40% 88%;
+  --input: 24 40% 88%;
+  --ring: 12 95% 58%;
+  --app-gradient: linear-gradient(180deg, hsl(30 100% 96%) 0%, hsl(0 0% 100%) 60%);
+}
+
+[data-theme="aurora"] {
+  --background: 190 40% 96%;
+  --foreground: 200 40% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 200 40% 12%;
+  --primary: 168 70% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 190 60% 94%;
+  --secondary-foreground: 190 60% 25%;
+  --muted: 190 30% 95%;
+  --muted-foreground: 200 12% 40%;
+  --accent: 168 60% 92%;
+  --accent-foreground: 190 60% 22%;
+  --border: 190 25% 88%;
+  --input: 190 25% 88%;
+  --ring: 168 70% 42%;
+  --app-gradient: linear-gradient(180deg, hsl(190 60% 96%) 0%, hsl(0 0% 100%) 60%);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  color-scheme: light;
+}
+
+[data-theme="midnight-orchid"] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  background-image: var(--app-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.2);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
