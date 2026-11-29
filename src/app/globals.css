@@ -4,69 +4,72 @@
 
 @layer base {
   :root {
-    /* Velora brand palette — light */
-    --background: 30 40% 98%;
-    --foreground: 285 30% 12%;
+    /* Velora palette — light (spec) */
+    --background: 340 100% 98%; /* #FFF5F8 */
+    --foreground: 240 7% 11%; /* #1B1B1F */
 
     --card: 0 0% 100%;
-    --card-foreground: 285 30% 12%;
+    --card-foreground: 240 7% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 285 30% 12%;
+    --popover-foreground: 240 7% 11%;
 
-    --primary: 340 100% 65%;
+    --primary: 342 100% 59%; /* #FF2D6F */
     --primary-foreground: 0 0% 100%;
-    --secondary: 30 65% 91%;
-    --secondary-foreground: 285 40% 16%;
-    --accent: 17 100% 68%;
-    --accent-foreground: 285 40% 12%;
+    --primary-soft: 340 100% 71%; /* #FF6B9A */
+    --secondary: 340 100% 96%;
+    --secondary-foreground: 342 60% 30%;
+    --accent: 340 100% 71%;
+    --accent-foreground: 0 0% 100%;
 
-    --muted: 30 30% 95%;
-    --muted-foreground: 285 12% 42%;
+    --muted: 340 40% 97%;
+    --muted-foreground: 240 5% 44%; /* #6B6B76 */
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 20% 90%;
-    --input: 30 20% 90%;
-    --ring: 340 100% 65%;
+    --border: 340 30% 92%;
+    --input: 340 30% 92%;
+    --ring: 342 100% 59%;
 
-    /* brand tokens */
-    --plum: 283 71% 14%;
-    --rose: 340 100% 65%;
+    --rose: 342 100% 59%;
     --coral: 17 100% 68%;
     --champagne: 30 65% 91%;
+    --verified: 217 91% 60%;
+    --whatsapp: 142 71% 45%;
 
-    --radius: 1rem;
+    --radius: 24px;
   }
 
   .dark {
-    --background: 285 40% 7%;
-    --foreground: 30 40% 96%;
+    --background: 285 30% 8%;
+    --foreground: 30 30% 96%;
 
-    --card: 285 35% 11%;
-    --card-foreground: 30 40% 96%;
-    --popover: 285 35% 11%;
-    --popover-foreground: 30 40% 96%;
+    --card: 285 24% 12%;
+    --card-foreground: 30 30% 96%;
+    --popover: 285 24% 12%;
+    --popover-foreground: 30 30% 96%;
 
-    --primary: 340 100% 68%;
-    --primary-foreground: 285 40% 10%;
-    --secondary: 285 25% 18%;
-    --secondary-foreground: 30 40% 96%;
-    --accent: 17 100% 70%;
-    --accent-foreground: 285 40% 10%;
+    --primary: 342 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 340 100% 71%;
+    --secondary: 285 20% 18%;
+    --secondary-foreground: 30 30% 96%;
+    --accent: 340 100% 71%;
+    --accent-foreground: 0 0% 100%;
 
-    --muted: 285 20% 16%;
-    --muted-foreground: 30 15% 68%;
+    --muted: 285 18% 16%;
+    --muted-foreground: 30 12% 70%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 285 20% 20%;
-    --input: 285 20% 20%;
-    --ring: 340 100% 68%;
+    --border: 285 18% 20%;
+    --input: 285 18% 20%;
+    --ring: 342 100% 62%;
 
-    --plum: 283 60% 22%;
-    --rose: 340 100% 68%;
+    --rose: 342 100% 62%;
     --coral: 17 100% 70%;
-    --champagne: 30 40% 88%;
+    --champagne: 30 30% 80%;
+    --verified: 217 91% 62%;
+    --whatsapp: 142 60% 48%;
   }
 }
 
@@ -79,13 +82,18 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    background-image: linear-gradient(180deg, #fff5f8 0%, #ffffff 60%);
+    background-attachment: fixed;
     text-rendering: optimizeLegibility;
+  }
+  .dark body {
+    background-image: none;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-serif tracking-tight;
+    @apply font-serif font-bold tracking-tight;
   }
   ::selection {
     @apply bg-primary/20 text-foreground;
@@ -93,17 +101,30 @@
 }
 
 @layer components {
+  .surface-card {
+    @apply rounded-3xl border border-border bg-card shadow-surface;
+  }
   .glass {
-    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+    @apply border border-white/40 bg-white/70 backdrop-blur-xl;
   }
   .dark .glass {
     @apply border-white/10 bg-white/5;
   }
   .text-gradient {
-    @apply bg-gradient-brand bg-clip-text text-transparent;
+    @apply bg-gradient-primary bg-clip-text text-transparent;
   }
-  .surface-card {
-    @apply rounded-3xl border border-border bg-card shadow-soft;
+  .hero-glow {
+    position: relative;
+  }
+  .hero-glow::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 36rem;
+    background: radial-gradient(circle at 50% 0%, hsl(var(--primary) / 0.12), transparent 60%);
+    filter: blur(8px);
+    pointer-events: none;
+    z-index: -1;
   }
 }
 
@@ -114,5 +135,8 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }

@@ -24,6 +24,7 @@ const config: Config = {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          soft: "hsl(var(--primary-soft))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -45,10 +46,11 @@ const config: Config = {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
-        plum: "hsl(var(--plum))",
         rose: "hsl(var(--rose))",
         coral: "hsl(var(--coral))",
         champagne: "hsl(var(--champagne))",
+        verified: "hsl(var(--verified))",
+        whatsapp: "hsl(var(--whatsapp))",
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
@@ -60,36 +62,39 @@ const config: Config = {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        "2xl": "calc(var(--radius) + 8px)",
-        "3xl": "calc(var(--radius) + 16px)",
+        md: "calc(var(--radius) - 6px)",
+        sm: "calc(var(--radius) - 10px)",
+        "2xl": "var(--radius)",
+        "3xl": "var(--radius)",
       },
       boxShadow: {
-        soft: "0 1px 2px hsl(var(--plum) / 0.06), 0 8px 30px hsl(var(--plum) / 0.08)",
-        lift: "0 2px 6px hsl(var(--plum) / 0.08), 0 24px 60px hsl(var(--plum) / 0.16)",
-        glow: "0 12px 40px hsl(var(--rose) / 0.35)",
+        surface:
+          "0 10px 30px -10px hsl(var(--primary) / 0.25), 0 2px 6px hsl(0 0% 0% / 0.06)",
+        soft: "0 1px 2px hsl(0 0% 0% / 0.04), 0 8px 30px hsl(var(--primary) / 0.08)",
+        lift: "0 2px 6px hsl(0 0% 0% / 0.06), 0 24px 60px hsl(var(--primary) / 0.18)",
+        glow: "0 12px 40px hsl(var(--primary) / 0.35)",
       },
       backgroundImage: {
-        "gradient-brand": "linear-gradient(135deg, hsl(var(--plum)), hsl(var(--rose)) 55%, hsl(var(--coral)))",
-        "gradient-scrim": "linear-gradient(to top, hsl(var(--plum) / 0.85), hsl(var(--plum) / 0.2) 45%, transparent)",
+        "gradient-app": "linear-gradient(180deg, #FFF5F8 0%, #FFFFFF 60%)",
+        "gradient-primary": "linear-gradient(135deg, #FF2D6F 0%, #FF6B9A 100%)",
+        "gradient-scrim":
+          "linear-gradient(to top, hsl(0 0% 0% / 0.65), transparent 55%)",
+        "glow-rose":
+          "radial-gradient(circle at 50% 0%, hsl(var(--primary) / 0.12), transparent 60%)",
       },
       keyframes: {
         "fade-up": {
           from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "none" },
         },
-        "float-slow": {
+        "float-icon": {
           "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-        shimmer: {
-          "100%": { transform: "translateX(100%)" },
+          "50%": { transform: "translateY(-6px)" },
         },
       },
       animation: {
         "fade-up": "fade-up .7s cubic-bezier(.22,1,.36,1) both",
-        "float-slow": "float-slow 7s ease-in-out infinite",
+        "float-icon": "float-icon 4s ease-in-out infinite",
       },
     },
   },
