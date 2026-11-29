@@ -91,10 +91,16 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-6px)" },
         },
+        "float-phone": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-14px)" },
+        },
       },
       animation: {
         "fade-up": "fade-up .7s cubic-bezier(.22,1,.36,1) both",
         "float-icon": "float-icon 4s ease-in-out infinite",
+        "float-phone": "float-phone 7s ease-in-out infinite",
+        "float-phone-slow": "float-phone 8.5s ease-in-out infinite",
       },
     },
   },

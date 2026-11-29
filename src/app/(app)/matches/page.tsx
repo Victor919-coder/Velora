@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { ChatList, type ChatMatch } from "@/components/chat-list";
+import { DEMO_MATCHES } from "@/lib/demo-data";
 
 export const metadata: Metadata = { title: "Matches" };
 
@@ -34,6 +35,8 @@ export default async function MatchesPage() {
       });
     }
   }
+
+  if (!user) matches = DEMO_MATCHES;
 
   return (
     <div>

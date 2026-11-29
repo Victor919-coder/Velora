@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getDiscoveryFeed } from "@/lib/matching";
+import { DEMO_PROFILES } from "@/lib/demo-data";
 import { DiscoverDeck } from "@/components/discover-deck";
 
 export const metadata: Metadata = { title: "Discover" };
@@ -19,6 +20,7 @@ export default async function DiscoverPage() {
       profiles = [];
     }
   }
+  if (profiles.length === 0) profiles = DEMO_PROFILES;
 
   return (
     <div>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { MessageBubble } from "@/components/message-bubble";
 import { MessageComposer } from "@/components/message-composer";
+import { DEMO_THREAD } from "@/lib/demo-data";
 
 export const metadata: Metadata = { title: "Conversation" };
 
@@ -23,21 +24,26 @@ export default async function ConversationPage({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) notFound();
 
-  const { data: match } = await supabase
-    .from("matches")
-    .select("id, user_a, user_b")
-    .eq("id", id)
-    .maybeSingle();
+  type Row = { id: string; sender_id: string; content: string; created_at: string };
+  let rows: Row[] = DEMO_THREAD;
 
-  if (!match || (match.user_a !== user.id && match.user_b !== user.id)) notFound();
+  if (user) {
+    const { data: match } = await supabase
+      .from("matches")
+      .select("id, user_a, user_b")
+      .eq("id", id)
+      .maybeSingle();
 
-  const { data: rows } = await supabase
-    .from("messages")
-    .select("id, sender_id, content, created_at")
-    .eq("match_id", id)
-    .order("created_at", { ascending: true });
+    if (!match || (match.user_a !== user.id && match.user_b !== user.id)) notFound();
+
+    const { data: fetched } = await supabase
+      .from("messages")
+      .select("id, sender_id, content, created_at")
+      .eq("match_id", id)
+      .order("created_at", { ascending: true });
+    rows = (fetched ?? []) as Row[];
+  }
 
   return (
     <div className="mx-auto flex min-h-[70vh] w-full max-w-2xl flex-col">
@@ -52,7 +58,7 @@ export default async function ConversationPage({
             <MessageBubble
               key={m.id as string}
               content={m.content as string}
-              mine={m.sender_id === user.id}
+              mine={Boolean(user) && m.sender_id === user?.id}
               time={formatTime(m.created_at as string)}
             />
           ))

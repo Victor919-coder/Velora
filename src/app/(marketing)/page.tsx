@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { SwipeCard } from "@/components/swipe-card";
+import { PhoneShowcase } from "@/components/phone-showcase";
 import { IntentCard } from "@/components/intent-card";
 import { PromoBanner } from "@/components/promo-banner";
 
@@ -29,8 +29,8 @@ export default function MarketingPage() {
   return (
     <>
       <section className="hero-glow overflow-hidden">
-        <div className="container relative grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
-          <div className="animate-fade-up">
+        <div className="container relative py-20 md:py-28">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-soft">
               <span className="h-2 w-2 rounded-full bg-primary" />
               Now in private beta
@@ -40,11 +40,11 @@ export default function MarketingPage() {
               <br />
               <span className="text-gradient">considered.</span>
             </h1>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">
+            <p className="mx-auto mt-6 max-w-md text-lg text-muted-foreground">
               Velora is for people who want something real. Thoughtful matching, genuine
               conversations, and safety woven into every detail.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg">
                 <Link href="/signup">Get started</Link>
               </Button>
@@ -53,19 +53,8 @@ export default function MarketingPage() {
               </Button>
             </div>
           </div>
-
-          <div className="relative mx-auto w-full max-w-sm animate-fade-up [animation-delay:120ms]">
-            <SwipeCard
-              photoUrl="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80"
-              name="Amara"
-              age={26}
-              verified
-              distance="2 miles away"
-              traits={["Active", "Designer"]}
-              chips={["Hiking", "Coffee", "Live music"]}
-            />
-          </div>
         </div>
+        <PhoneShowcase />
       </section>
 
       <section className="border-t border-border/60 py-16">
