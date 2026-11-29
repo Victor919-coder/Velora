@@ -1,15 +1,44 @@
 import type { Metadata } from "next";
+import { createClient } from "@/lib/supabase/server";
+import { ChatList, type ChatMatch } from "@/components/chat-list";
 
 export const metadata: Metadata = { title: "Matches" };
 
-export default function MatchesPage() {
+export default async function MatchesPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let matches: ChatMatch[] = [];
+  if (user) {
+    const { data: rows } = await supabase
+      .from("matches")
+      .select("id, user_a, user_b")
+      .or(`user_a.eq.${user.id},user_b.eq.${user.id}`);
+    const otherIds = (rows ?? []).map((r) => (r.user_a === user.id ? r.user_b : r.user_a));
+    if (otherIds.length > 0) {
+      const { data: profiles } = await supabase
+        .from("profiles")
+        .select("id, display_name, photo_url")
+        .in("id", otherIds);
+      const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+      matches = (rows ?? []).map((r) => {
+        const otherId = r.user_a === user.id ? r.user_b : r.user_a;
+        const p = byId.get(otherId as string);
+        return {
+          id: r.id as string,
+          name: (p?.display_name as string | undefined) ?? "Someone",
+          photoUrl: (p?.photo_url as string | null | undefined) ?? null,
+        };
+      });
+    }
+  }
+
   return (
     <div>
-      <h1 className="text-3xl font-semibold">Matches</h1>
-      <p className="mt-2 max-w-lg text-muted-foreground">
-        The people who liked you back. A match is the beginning of a conversation, not the end
-        of the search.
-      </p>
+      <h1 className="mb-6 text-3xl font-bold">Matches</h1>
+      <ChatList matches={matches} messages={[]} />
     </div>
   );
 }
