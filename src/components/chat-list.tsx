@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
+import { Badge3D } from "@/components/badge-3d";
 import { cn } from "@/lib/utils";
 
 export interface ChatMatch {
@@ -41,7 +42,10 @@ export function ChatList({ matches, messages }: ChatListProps) {
 
       <section className="surface-card divide-y divide-border/60 overflow-hidden">
         {messages.length === 0 ? (
-          <p className="p-6 text-center text-sm text-muted-foreground">No messages yet.</p>
+          <div className="flex flex-col items-center gap-2 p-8 text-center">
+            <Badge3D kind="empty" size={64} alt="" />
+            <p className="text-sm text-muted-foreground">No messages yet — say hello to a match.</p>
+          </div>
         ) : (
           messages.map((m) => (
             <Link

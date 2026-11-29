@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { cn } from "@/lib/utils";
 
 function Toggle({
@@ -52,6 +53,14 @@ export default function SettingsPage() {
     <div className="mx-auto w-full max-w-2xl">
       <h1 className="mb-6 text-3xl font-bold">Settings</h1>
       <div className="flex flex-col gap-6">
+        <section className="surface-card p-6">
+          <h2 className="mb-1 text-lg font-bold">Appearance</h2>
+          <p className="mb-4 text-sm text-muted-foreground">
+            Choose a theme. System follows your device preference.
+          </p>
+          <ThemeSwitcher />
+        </section>
+
         <section className="surface-card p-6">
           <h2 className="mb-4 text-lg font-bold">Account</h2>
           <div className="flex items-center justify-between">

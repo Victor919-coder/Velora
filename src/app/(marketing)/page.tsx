@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PhoneShowcase } from "@/components/phone-showcase";
+import { HeroHeart } from "@/components/hero-heart";
+import { FloatingObjects } from "@/components/floating-objects";
 import { IntentCard } from "@/components/intent-card";
 import { PromoBanner } from "@/components/promo-banner";
 
@@ -31,6 +33,7 @@ export default function MarketingPage() {
       <section className="hero-glow overflow-hidden">
         <div className="container relative py-20 md:py-28">
           <div className="mx-auto max-w-2xl text-center">
+            <HeroHeart className="mx-auto mb-6 h-44 w-44 sm:h-56 sm:w-56" />
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-soft">
               <span className="h-2 w-2 rounded-full bg-primary" />
               Now in private beta
@@ -65,8 +68,9 @@ export default function MarketingPage() {
         </div>
       </section>
 
-      <section id="how" className="border-t border-border/60 py-20">
-        <div className="container">
+      <section id="how" className="relative overflow-hidden border-t border-border/60 py-20">
+        <FloatingObjects />
+        <div className="container relative">
           <h2 className="mb-10 text-center text-3xl font-bold">How Velora works</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {STEPS.map((s) => (

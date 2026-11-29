@@ -4,6 +4,7 @@ import { Logo } from "@/components/logo";
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
+      <div className="aurora-bg" aria-hidden />
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="container flex h-16 items-center justify-between">
           <Logo />
