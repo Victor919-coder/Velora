@@ -1,5 +1,6 @@
 import { Logo } from "@/components/logo";
 import { AppNav } from "@/components/app-nav";
+import { BottomTabBar } from "@/components/bottom-tab-bar";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,7 +11,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <AppNav />
         </div>
       </aside>
-      <main className="container py-8">{children}</main>
+      <main className="container py-8 pb-28 md:pb-8">{children}</main>
+      <BottomTabBar />
     </div>
   );
 }

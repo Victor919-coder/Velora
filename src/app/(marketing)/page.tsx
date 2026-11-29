@@ -1,6 +1,16 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { SwipeCard } from "@/components/swipe-card";
+import { IntentCard } from "@/components/intent-card";
+import { PromoBanner } from "@/components/promo-banner";
 
-const FEATURES = [
+const INTENTS = [
+  { icon: "heart", label: "Likes you", count: 12 },
+  { icon: "sparkles", label: "New matches", count: 8 },
+  { icon: "message", label: "Messages", count: 3 },
+];
+
+const STEPS = [
   {
     title: "Considered matching",
     body: "A slower, more intentional feed built around compatibility — not endless swiping.",
@@ -18,18 +28,14 @@ const FEATURES = [
 export default function MarketingPage() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-gradient-brand opacity-20 blur-3xl"
-        />
-        <div className="container relative grid items-center gap-12 py-24 md:grid-cols-2 md:py-32">
+      <section className="hero-glow overflow-hidden">
+        <div className="container relative grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
           <div className="animate-fade-up">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-soft">
               <span className="h-2 w-2 rounded-full bg-primary" />
               Now in private beta
             </p>
-            <h1 className="text-5xl font-semibold leading-[1.05] md:text-6xl">
+            <h1 className="text-5xl font-bold leading-[1.05] md:text-6xl">
               Dating,
               <br />
               <span className="text-gradient">considered.</span>
@@ -38,46 +44,55 @@ export default function MarketingPage() {
               Velora is for people who want something real. Thoughtful matching, genuine
               conversations, and safety woven into every detail.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/signup"
-                className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-soft transition hover:opacity-90"
-              >
-                Get started
-              </Link>
-              <Link
-                href="/about"
-                className="rounded-full border border-border bg-card px-6 py-3 font-medium text-foreground shadow-soft transition hover:bg-muted"
-              >
-                How it works
-              </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                <Link href="/signup">Get started</Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="#how">How it works</Link>
+              </Button>
             </div>
           </div>
-          <div className="relative animate-fade-up [animation-delay:120ms]">
-            <div className="surface-card relative aspect-[4/5] overflow-hidden p-6">
-              <div className="absolute inset-0 bg-gradient-brand opacity-90" />
-              <div className="relative flex h-full flex-col justify-between text-white">
-                <span className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs backdrop-blur">
-                  Your daily edit
-                </span>
-                <div>
-                  <p className="font-serif text-3xl leading-tight">Someone worth slowing down for.</p>
-                  <p className="mt-2 text-sm text-white/80">Curated for you, every morning.</p>
-                </div>
-              </div>
-            </div>
+
+          <div className="relative mx-auto w-full max-w-sm animate-fade-up [animation-delay:120ms]">
+            <SwipeCard
+              photoUrl="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80"
+              name="Amara"
+              age={26}
+              verified
+              distance="2 miles away"
+              traits={["Active", "Designer"]}
+              chips={["Hiking", "Coffee", "Live music"]}
+            />
           </div>
         </div>
       </section>
 
-      <section className="border-t border-border/60 py-20">
-        <div className="container grid gap-6 md:grid-cols-3">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="surface-card p-6">
-              <h3 className="text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{f.body}</p>
-            </div>
+      <section className="border-t border-border/60 py-16">
+        <div className="container grid gap-4 sm:grid-cols-3">
+          {INTENTS.map((it) => (
+            <IntentCard key={it.label} icon={it.icon} label={it.label} count={it.count} />
           ))}
+        </div>
+      </section>
+
+      <section id="how" className="border-t border-border/60 py-20">
+        <div className="container">
+          <h2 className="mb-10 text-center text-3xl font-bold">How Velora works</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <div key={s.title} className="surface-card p-6">
+                <h3 className="text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-20">
+        <div className="container">
+          <PromoBanner text="Invite-only beta — join the waitlist for early access." href="/signup" />
         </div>
       </section>
     </>
