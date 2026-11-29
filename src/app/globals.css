@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Velora brand palette — light */
+    --background: 30 40% 98%;
+    --foreground: 285 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 285 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 285 30% 12%;
+
+    --primary: 340 100% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 65% 91%;
+    --secondary-foreground: 285 40% 16%;
+    --accent: 17 100% 68%;
+    --accent-foreground: 285 40% 12%;
+
+    --muted: 30 30% 95%;
+    --muted-foreground: 285 12% 42%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 90%;
+    --ring: 340 100% 65%;
+
+    /* brand tokens */
+    --plum: 283 71% 14%;
+    --rose: 340 100% 65%;
+    --coral: 17 100% 68%;
+    --champagne: 30 65% 91%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 285 40% 7%;
+    --foreground: 30 40% 96%;
+
+    --card: 285 35% 11%;
+    --card-foreground: 30 40% 96%;
+    --popover: 285 35% 11%;
+    --popover-foreground: 30 40% 96%;
+
+    --primary: 340 100% 68%;
+    --primary-foreground: 285 40% 10%;
+    --secondary: 285 25% 18%;
+    --secondary-foreground: 30 40% 96%;
+    --accent: 17 100% 70%;
+    --accent-foreground: 285 40% 10%;
+
+    --muted: 285 20% 16%;
+    --muted-foreground: 30 15% 68%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 285 20% 20%;
+    --input: 285 20% 20%;
+    --ring: 340 100% 68%;
+
+    --plum: 283 60% 22%;
+    --rose: 340 100% 68%;
+    --coral: 17 100% 70%;
+    --champagne: 30 40% 88%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight;
+  }
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+  }
+  .dark .glass {
+    @apply border-white/10 bg-white/5;
+  }
+  .text-gradient {
+    @apply bg-gradient-brand bg-clip-text text-transparent;
+  }
+  .surface-card {
+    @apply rounded-3xl border border-border bg-card shadow-soft;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
