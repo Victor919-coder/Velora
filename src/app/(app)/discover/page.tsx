@@ -1,15 +1,29 @@
 import type { Metadata } from "next";
+import { createClient } from "@/lib/supabase/server";
+import { getDiscoveryFeed } from "@/lib/matching";
+import { DiscoverDeck } from "@/components/discover-deck";
 
 export const metadata: Metadata = { title: "Discover" };
 
-export default function DiscoverPage() {
+export default async function DiscoverPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let profiles: Awaited<ReturnType<typeof getDiscoveryFeed>> = [];
+  if (user) {
+    try {
+      profiles = await getDiscoveryFeed(supabase, user.id);
+    } catch {
+      profiles = [];
+    }
+  }
+
   return (
     <div>
-      <h1 className="text-3xl font-semibold">Discover</h1>
-      <p className="mt-2 max-w-lg text-muted-foreground">
-        Your daily edit of people worth slowing down for. Swipe thoughtfully — Velora only
-        shows a small, considered set each day.
-      </p>
+      <h1 className="mb-6 text-3xl font-bold">Discover</h1>
+      <DiscoverDeck profiles={profiles} />
     </div>
   );
 }
