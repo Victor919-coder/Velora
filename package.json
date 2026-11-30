@@ -13,17 +13,16 @@
     "e2e": "node scripts/e2e.mjs",
     "audit": "node scripts/audit.mjs",
     "shots": "node scripts/capture.mjs",
-    "db:push": "supabase db push",
-    "db:reset": "supabase db reset"
+    "db:push": "node scripts/db-push.mjs"
   },
   "dependencies": {
-    "@velora/shared": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-label": "^2.1.0",
     "@radix-ui/react-slot": "^1.1.0",
     "@radix-ui/react-toast": "^1.2.2",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.45.4",
+    "@velora/shared": "workspace:*",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "framer-motion": "^11.11.17",
@@ -44,6 +43,7 @@
     "autoprefixer": "10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.4",
+    "pg": "^8.23.1",
     "playwright": "^1.65.1",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",

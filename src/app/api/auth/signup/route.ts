@@ -41,13 +41,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  if (data.user) {
-    await supabase.from("profiles").insert({
-      id: data.user.id,
-      display_name: parsed.data.displayName,
-      birthdate: parsed.data.birthdate,
-    });
-  }
-
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, needsConfirmation: !data.session });
 }

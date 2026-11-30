@@ -269,6 +269,7 @@ export const DEMO_CURRENT_USER = {
   displayName: "You",
   premium: false,
   verified: false,
+  isAdmin: true,
 };
 
 export function demoProfile(id: string): Profile | undefined {

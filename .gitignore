@@ -11,3 +11,5 @@ design-refs/
 artifacts/
 playwright-report/
 test-results/
+.agents/
+skills-lock.json

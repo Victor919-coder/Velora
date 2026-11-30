@@ -115,6 +115,15 @@ alter table public.reports enable row level security;
 alter table public.entitlements enable row level security;
 alter table public.answers enable row level security;
 
+do $$
+declare
+  p record;
+begin
+  for p in select policyname, tablename from pg_policies where schemaname = 'public' loop
+    execute format('drop policy if exists %I on public.%I', p.policyname, p.tablename);
+  end loop;
+end $$;
+
 create policy "profiles readable by all authenticated" on public.profiles
   for select using (auth.uid() is not null and is_active = true);
 create policy "profiles self update" on public.profiles

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { IS_DEMO } from "@/lib/demo-mode";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/data";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -15,10 +16,17 @@ interface ReportRow {
 }
 
 export default async function ModerationPage() {
+  const viewer = await getCurrentUser();
+  if (!viewer) redirect("/login");
+  if (!viewer.isAdmin) redirect("/discover");
+
   let reports: ReportRow[] = [];
-  if (!IS_DEMO) {
-    const supabase = await createClient();
-    const { data } = await supabase
+  let missingKey = false;
+  const admin = createAdminClient();
+  if (!admin) {
+    missingKey = true;
+  } else {
+    const { data } = await admin
       .from("reports")
       .select("id, category, subject_id, reporter_id, created_at")
       .order("created_at", { ascending: false })
@@ -33,11 +41,15 @@ export default async function ModerationPage() {
         Reports are private. Never expose reporter identity to a subject.
       </p>
 
-      {reports.length === 0 ? (
+      {missingKey ? (
         <Card className="mt-6">
           <CardContent className="p-6 text-sm text-muted-foreground">
-            {IS_DEMO ? "Demo mode: no reports to review." : "Queue is clear."}
+            Set SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY) to load reports.
           </CardContent>
+        </Card>
+      ) : reports.length === 0 ? (
+        <Card className="mt-6">
+          <CardContent className="p-6 text-sm text-muted-foreground">Queue is clear.</CardContent>
         </Card>
       ) : (
         <ul className="mt-6 space-y-3">

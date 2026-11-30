@@ -93,6 +93,7 @@ export interface CurrentUser {
   displayName: string;
   premium: boolean;
   verified: boolean;
+  isAdmin: boolean;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {

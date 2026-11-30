@@ -37,19 +37,20 @@ pnpm dev
 
 Open http://localhost:3000.
 
-**Demo mode** is automatic when `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY` is missing (or `NEXT_PUBLIC_DEMO_MODE=1`). It uses in-memory data so the whole app runs with zero configuration.
+**Demo mode** is automatic when `NEXT_PUBLIC_SUPABASE_URL` or the publishable/anon key is missing (or `NEXT_PUBLIC_DEMO_MODE=1`). It uses in-memory data so the whole app runs with zero configuration.
 
 ### Real backend
 
-1. Create a Supabase project and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`.
+1. Create a Supabase project and set in `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`), `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`), and `DATABASE_URL`.
 2. Apply the schema and seed questions:
 
 ```bash
-pnpm db:push     # applies supabase/migrations
-pnpm db:reset    # local reset (destructive)
+pnpm db:push     # applies supabase/migrations + seed via DATABASE_URL
 ```
 
-3. For payments, set `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PREMIUM_PRICE_ID`.
+3. Add your production URL to Supabase Auth → URL Configuration → redirect allowlist, and keep `NEXT_PUBLIC_SITE_URL` pointed at it.
+4. Promote yourself to admin: `update public.profiles set is_admin = true where id = '<your-uuid>';`
+5. For payments, set `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PREMIUM_PRICE_ID`.
 
 ## Scripts
 
@@ -60,9 +61,10 @@ pnpm db:reset    # local reset (destructive)
 | `pnpm lint` | ESLint (`next lint`) |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm smoke` | Playwright route smoke test against `BASE_URL` |
+| `pnpm e2e` | End-to-end demo journey (signup → onboarding → match → message → settings) |
 | `pnpm audit` | Responsive overflow + labeling audit (360px and 1280px) |
 | `pnpm shots` | Capture route screenshots into `artifacts/screens` |
-| `pnpm db:push` / `pnpm db:reset` | Supabase schema apply / reset |
+| `pnpm db:push` | Apply migrations + seed through `DATABASE_URL` |
 
 ## Project structure
 
@@ -80,8 +82,9 @@ src/
   supabase/           client, server, middleware, admin
 supabase/
   migrations/0001_init.sql   tables, indexes, RLS policies
+  migrations/0002_backend.sql triggers, admin flag, realtime, read receipts
   seed.sql                   compatibility questions
-scripts/              smoke, audit, capture
+scripts/              smoke, e2e, audit, capture, db-push
 ```
 
 ## Data model
@@ -90,7 +93,7 @@ scripts/              smoke, audit, capture
 
 ## Deployment
 
-Deploy to Vercel with a Supabase Cloud project. Set the public Supabase URL/anon key, the service-role key, and the Stripe variables in the project settings, then apply `supabase/migrations/0001_init.sql`.
+Deploy to Vercel with a Supabase Cloud project. Set `NEXT_PUBLIC_SUPABASE_URL`, the publishable key, the secret key, `NEXT_PUBLIC_SITE_URL`, and (optionally) `DATABASE_URL` in the project settings, apply the migrations, add the production domain to the Auth redirect allowlist, and set `is_admin` for the first moderator.
 
 ## License
 

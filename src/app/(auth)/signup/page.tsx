@@ -11,6 +11,7 @@ export default function SignupPage() {
   const router = useRouter();
   const [error, setError] = React.useState<string | null>(null);
   const [pending, setPending] = React.useState(false);
+  const [needsConfirmation, setNeedsConfirmation] = React.useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,6 +39,13 @@ export default function SignupPage() {
       setError(body?.error ?? "Could not create your account");
       return;
     }
+    const body = (await response.json().catch(() => null)) as
+      | { needsConfirmation?: boolean }
+      | null;
+    if (body?.needsConfirmation) {
+      setNeedsConfirmation(true);
+      return;
+    }
     router.push("/onboarding");
   }
 
@@ -47,6 +55,17 @@ export default function SignupPage() {
       <p className="mt-1 text-sm text-muted-foreground">
         Free to join. 18+ only. Safety features always free.
       </p>
+      {needsConfirmation ? (
+        <div className="mt-6 rounded-lg border bg-card p-4">
+          <p className="text-sm font-medium">Check your inbox</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            We sent a confirmation link. Open it to activate your account, then log in.
+          </p>
+          <Button className="mt-4 w-full" onClick={() => router.push("/login")}>
+            Go to log in
+          </Button>
+        </div>
+      ) : (
       <form className="mt-6 space-y-4" onSubmit={onSubmit} noValidate>
         <div>
           <label htmlFor="displayName" className="mb-1 block text-sm font-medium">
@@ -88,6 +107,7 @@ export default function SignupPage() {
           {pending ? "Creating…" : "Create account"}
         </Button>
       </form>
+      )}
       <p className="mt-4 text-sm text-muted-foreground">
         Already a member?{" "}
         <Link href="/login" className="font-medium text-primary underline">

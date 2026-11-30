@@ -110,6 +110,11 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     .select("tier, status, expires_at")
     .eq("user_id", user.id)
     .maybeSingle();
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("verified, is_admin")
+    .eq("id", user.id)
+    .maybeSingle();
   const premium =
     entitlement?.status === "active" &&
     (entitlement?.tier === "premium" || entitlement?.tier === "gold");
@@ -117,7 +122,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     id: user.id,
     displayName: (user.user_metadata?.displayName as string) ?? "Member",
     premium: Boolean(premium),
-    verified: Boolean(user.user_metadata?.verified),
+    verified: Boolean(profile?.verified ?? user.user_metadata?.verified),
+    isAdmin: Boolean(profile?.is_admin),
   };
 }
 
@@ -151,7 +157,8 @@ export async function getFeed(): Promise<FeedCandidate[]> {
     .limit(200);
   const candidates = (rows ?? []).map(rowToProfile);
   const blocked = await getBlockedIds();
-  return rankFeed(me, candidates, demoState.preferences, blocked);
+  const preferences = await getPreferences();
+  return rankFeed(me, candidates, preferences, blocked);
 }
 
 export async function getMatches(): Promise<Match[]> {
@@ -189,13 +196,20 @@ export async function getMatches(): Promise<Match[]> {
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
+    const { data: unread } = await supabase
+      .from("messages")
+      .select("id")
+      .eq("match_id", row.id)
+      .neq("sender_id", user.id)
+      .is("read_at", null)
+      .limit(1);
     matches.push({
       id: row.id,
       profile: other,
       compatibility: compatibility(me, other),
       lastMessage: last?.body ?? null,
       lastMessageAt: last?.created_at ?? row.last_activity,
-      unread: false,
+      unread: (unread ?? []).length > 0,
     });
   }
   return matches;
@@ -236,6 +250,19 @@ export async function getMessages(matchId: string): Promise<Message[]> {
   }));
 }
 
+export async function markRead(matchId: string): Promise<void> {
+  if (IS_DEMO) return;
+  const supabase = await createClient();
+  const me = await getCurrentUser();
+  if (!me) return;
+  await supabase
+    .from("messages")
+    .update({ read_at: new Date().toISOString() })
+    .eq("match_id", matchId)
+    .neq("sender_id", me.id)
+    .is("read_at", null);
+}
+
 export async function sendMessage(matchId: string, body: string): Promise<Message> {
   const message: Message = {
     id: `msg-${Date.now()}`,
@@ -256,12 +283,24 @@ export async function sendMessage(matchId: string, body: string): Promise<Messag
     return message;
   }
   const supabase = await createClient();
-  await supabase.from("messages").insert({
-    match_id: matchId,
-    sender_id: message.senderId,
-    body,
-  });
-  return message;
+  const { data, error } = await supabase
+    .from("messages")
+    .insert({
+      match_id: matchId,
+      sender_id: message.senderId,
+      body,
+    })
+    .select("*")
+    .single();
+  if (error || !data) throw new Error(error?.message ?? "Could not send message");
+  return {
+    id: data.id as string,
+    matchId: data.match_id as string,
+    senderId: data.sender_id as string,
+    body: data.body as string,
+    createdAt: data.created_at as string,
+    readAt: (data.read_at as string | null) ?? null,
+  };
 }
 
 export async function likeUser(toId: string): Promise<{ matched: boolean }> {

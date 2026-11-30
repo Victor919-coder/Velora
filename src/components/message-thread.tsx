@@ -8,16 +8,32 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SafetyMenu } from "@/components/safety-menu";
 import { cn } from "@/lib/utils";
-import { DEMO_USER_ID } from "@/lib/demo-mode";
+import { IS_DEMO } from "@/lib/demo-mode";
+import { createClient } from "@/lib/supabase/client";
 import type { Message, Profile } from "@velora/shared";
 
 interface MessageThreadProps {
   matchId: string;
   profile: Profile;
   initialMessages: Message[];
+  viewerId: string;
 }
 
-export function MessageThread({ matchId, profile, initialMessages }: MessageThreadProps) {
+interface MessageRow {
+  id: string;
+  match_id: string;
+  sender_id: string;
+  body: string;
+  created_at: string;
+  read_at: string | null;
+}
+
+export function MessageThread({
+  matchId,
+  profile,
+  initialMessages,
+  viewerId,
+}: MessageThreadProps) {
   const router = useRouter();
   const [messages, setMessages] = React.useState(initialMessages);
   const [draft, setDraft] = React.useState("");
@@ -27,6 +43,56 @@ export function MessageThread({ matchId, profile, initialMessages }: MessageThre
   React.useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [messages]);
+
+  React.useEffect(() => {
+    if (IS_DEMO) return;
+    const supabase = createClient();
+
+    void supabase
+      .from("messages")
+      .update({ read_at: new Date().toISOString() })
+      .eq("match_id", matchId)
+      .neq("sender_id", viewerId)
+      .is("read_at", null);
+
+    const channel = supabase
+      .channel(`messages:${matchId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "messages",
+          filter: `match_id=eq.${matchId}`,
+        },
+        (payload) => {
+          const row = payload.new as MessageRow;
+          setMessages((prev) =>
+            prev.some((message) => message.id === row.id)
+              ? prev
+              : [
+                  ...prev,
+                  {
+                    id: row.id,
+                    matchId: row.match_id,
+                    senderId: row.sender_id,
+                    body: row.body,
+                    createdAt: row.created_at,
+                    readAt: row.read_at ?? null,
+                  },
+                ],
+          );
+        },
+      )
+      .subscribe();
+
+    const onFocus = () => router.refresh();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      void supabase.removeChannel(channel);
+    };
+  }, [matchId, viewerId, router]);
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -72,7 +138,7 @@ export function MessageThread({ matchId, profile, initialMessages }: MessageThre
           </p>
         ) : null}
         {messages.map((message) => {
-          const mine = message.senderId === DEMO_USER_ID || message.senderId === "me";
+          const mine = message.senderId === viewerId;
           return (
             <div
               key={message.id}

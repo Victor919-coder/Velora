@@ -38,6 +38,7 @@ function demoClient(): SupabaseClient {
 export function createClient(): SupabaseClient {
   if (IS_DEMO) return demoClient();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
+  const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) as string;
   return createBrowserClient(url, key);
 }

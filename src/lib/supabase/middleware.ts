@@ -24,7 +24,8 @@ export async function updateSession(request: NextRequest) {
 
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
+  const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) as string;
 
   const supabase = createServerClient(url, key, {
     cookies: {
