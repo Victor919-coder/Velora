@@ -8,6 +8,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { MatchDialog } from "@/components/match-dialog";
 import { INTENT_LABELS, type FeedCandidate, type Profile } from "@velora/shared";
 
 interface SwipeDeckProps {
@@ -166,35 +167,7 @@ export function SwipeDeck({ candidates }: SwipeDeckProps) {
         </Button>
       </div>
 
-      {match ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="It's a match"
-          className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4"
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-sm rounded-lg bg-card p-6 text-center shadow-surface"
-          >
-            <div className="mx-auto flex -space-x-3">
-              <Avatar name="You" size="lg" />
-              <Avatar name={match.displayName} src={match.photos[0]} size="lg" />
-            </div>
-            <h2 className="mt-4 font-display text-2xl font-bold">It&apos;s a match</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              You and {match.displayName.split(",")[0]} liked each other.
-            </p>
-            <div className="mt-5 flex flex-col gap-2">
-              <Button onClick={() => router.push("/matches")}>Say hello</Button>
-              <Button variant="ghost" onClick={() => setMatch(null)}>
-                Keep discovering
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      ) : null}
+      {match ? <MatchDialog profile={match} onClose={() => setMatch(null)} /> : null}
     </div>
   );
 }

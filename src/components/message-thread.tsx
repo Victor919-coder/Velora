@@ -6,6 +6,7 @@ import { Send } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SafetyMenu } from "@/components/safety-menu";
 import { cn } from "@/lib/utils";
 import { DEMO_USER_ID } from "@/lib/demo-mode";
 import type { Message, Profile } from "@velora/shared";
@@ -55,6 +56,12 @@ export function MessageThread({ matchId, profile, initialMessages }: MessageThre
         <div>
           <p className="font-medium">{profile.displayName}</p>
           <p className="text-xs text-muted-foreground">Matched recently</p>
+        </div>
+        <div className="ml-auto">
+          <SafetyMenu
+            subjectId={profile.id}
+            subjectName={profile.displayName.split(",")[0] ?? profile.displayName}
+          />
         </div>
       </div>
 
