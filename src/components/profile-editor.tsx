@@ -8,14 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { profileSchema } from "@/lib/validation";
+import { profileSchema } from "@velora/shared";
 import {
   GENDERS,
   INTENTS,
   INTENT_LABELS,
   ORIENTATIONS,
   type Profile,
-} from "@/lib/types";
+} from "@velora/shared";
 
 const PROMPT_IDEAS = [
   "A perfect Sunday",

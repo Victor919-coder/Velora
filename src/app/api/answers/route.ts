@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { saveAnswer } from "@/lib/data";
-import type { Answer } from "@/lib/types";
+import type { Answer } from "@velora/shared";
 
 export async function POST(request: Request) {
   const payload = (await request.json().catch(() => null)) as { answers?: Answer[] } | null;

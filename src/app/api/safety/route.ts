@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { blockUser, reportUser } from "@/lib/data";
-import { reportSchema } from "@/lib/validation";
+import { reportSchema } from "@velora/shared";
 import { rateLimit } from "@/lib/safety";
 
 export async function POST(request: Request) {

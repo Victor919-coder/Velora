@@ -6,8 +6,12 @@ import { Crown, Download, LogOut, ShieldCheck, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { preferencesSchema } from "@/lib/validation";
-import { INTENTS, INTENT_LABELS, type Preferences } from "@/lib/types";
+import {
+  INTENTS,
+  INTENT_LABELS,
+  preferencesSchema,
+  type Preferences,
+} from "@velora/shared";
 
 interface SettingsPanelProps {
   preferences: Preferences;

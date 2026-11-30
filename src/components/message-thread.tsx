@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { DEMO_USER_ID } from "@/lib/demo-mode";
-import type { Message, Profile } from "@/lib/types";
+import type { Message, Profile } from "@velora/shared";
 
 interface MessageThreadProps {
   matchId: string;

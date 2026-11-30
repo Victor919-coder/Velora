@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { loginSchema } from "@/lib/validation";
+import { loginSchema } from "@velora/shared";
 
 export default function LoginPage() {
   const router = useRouter();

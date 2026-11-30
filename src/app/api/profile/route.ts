@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { updateProfile } from "@/lib/data";
-import { profileSchema } from "@/lib/validation";
+import { profileSchema } from "@velora/shared";
 
 export async function PUT(request: Request) {
   const parsed = profileSchema.safeParse(await request.json().catch(() => null));

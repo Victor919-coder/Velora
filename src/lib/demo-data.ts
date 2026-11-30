@@ -1,4 +1,4 @@
-import type { Answer, Profile, Question } from "./types";
+import type { Answer, Profile, Question } from "@velora/shared";
 import { DEMO_USER_ID } from "./demo-mode";
 
 const img = (id: string) =>

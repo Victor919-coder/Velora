@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { updatePreferences } from "@/lib/data";
-import { preferencesSchema } from "@/lib/validation";
+import { preferencesSchema } from "@velora/shared";
 
 export async function PUT(request: Request) {
   const parsed = preferencesSchema.safeParse(await request.json().catch(() => null));

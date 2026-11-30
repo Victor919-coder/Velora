@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { IS_DEMO } from "@/lib/demo-mode";
-import { signupSchema } from "@/lib/validation";
+import { signupSchema } from "@velora/shared";
 import { rateLimit } from "@/lib/safety";
 
 export async function POST(request: Request) {

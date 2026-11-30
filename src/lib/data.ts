@@ -6,18 +6,21 @@ import {
   DEMO_PROFILES,
   DEMO_QUESTIONS,
 } from "./demo-data";
-import { compatibility, rankFeed, type FeedCandidate } from "./matching";
 import {
   DEFAULT_PREFERENCES,
+  compatibility,
+  rankFeed,
   type Answer,
   type CurrentUser,
+  type FeedCandidate,
   type Match,
   type Message,
   type Preferences,
+  type PreferencesInput,
   type Profile,
+  type ProfileInput,
   type Question,
-} from "./types";
-import type { PreferencesInput, ProfileInput } from "./validation";
+} from "@velora/shared";
 
 const DEMO_ME: Profile = {
   id: DEMO_USER_ID,

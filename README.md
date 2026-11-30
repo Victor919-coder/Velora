@@ -23,6 +23,10 @@ Inclusive dating for people open to connecting across every racial, ethnic, and 
 
 Next.js 15 (App Router, RSC) · React 19 · TypeScript (strict) · Tailwind CSS + shadcn-style primitives · Framer Motion · Supabase (Postgres + RLS, Auth, Storage, Realtime) · Zod · pnpm.
 
+## Shared package
+
+`packages/shared` (`@velora/shared`) is a pnpm workspace package holding the framework-agnostic core: domain types, Zod validators, matching/scoring rules, and a typed `createApiClient()` fetch wrapper. The Next.js app consumes it via `transpilePackages`; a future Expo React Native app can depend on the same package without rewrites. No other languages or frameworks are introduced.
+
 ## Quick start
 
 ```bash
@@ -63,6 +67,7 @@ pnpm db:reset    # local reset (destructive)
 ## Project structure
 
 ```
+packages/shared/      @velora/shared — types, Zod validators, matching rules, typed API client
 src/
   app/
     (marketing)/      landing, about, safety, terms, privacy
@@ -71,7 +76,7 @@ src/
     admin/moderation/ report review queue
     api/              auth, likes, messages, profile, preferences, answers, safety, billing
   components/         UI primitives, swipe deck, thread, editors, nav
-  lib/                types, demo data, matching, validation, data access, billing, safety
+  lib/                demo data, data access, billing, safety, demo mode
   supabase/           client, server, middleware, admin
 supabase/
   migrations/0001_init.sql   tables, indexes, RLS policies

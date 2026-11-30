@@ -8,8 +8,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { INTENT_LABELS, type Profile } from "@/lib/types";
-import type { FeedCandidate } from "@/lib/matching";
+import { INTENT_LABELS, type FeedCandidate, type Profile } from "@velora/shared";
 
 interface SwipeDeckProps {
   candidates: FeedCandidate[];
